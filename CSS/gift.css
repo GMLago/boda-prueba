@@ -1,0 +1,354 @@
+/* ===== SECCIÓN DE REGALOS - ESTILO ELEGANTE ACTUALIZADO ===== */
+.regalo-contenedor {
+  background: linear-gradient(135deg, #fef5e7 0%, #fdf3e3 50%, #fcf1df 100%);
+  padding: 3.5rem 2.5rem;
+  text-align: center;
+  border-radius: 20px;
+  max-width: 700px; /* Aumentado para mejor presencia */
+  margin: 3rem auto;
+  box-shadow: 
+    0 15px 40px rgba(0,0,0,0.08),
+    0 5px 15px rgba(0,0,0,0.05);
+  border: 1px solid rgba(211, 184, 165, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Decoración superior elegante 
+.regalo-contenedor::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, lab(37.46% 37.93 -14.97), #df7f7f, #b88aa9);
+}*/
+
+/* Título de la sección - Libre Baskerville */
+.regalo-contenedor h2 {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: #2c3e50;
+  margin-bottom: 1.5rem;
+  letter-spacing: 1.5px;
+}
+
+.regalo-contenedor h2::after {
+  content: '';
+  display: block;
+  font-size: 1.8rem;
+  margin-top: 0.8rem;
+  opacity: 0.8;
+}
+
+/* Imagen del regalo */
+.gift-img {
+  width: 100%;
+  max-width: 350px; /* Ligeramente aumentado */
+  margin: 1.5rem auto;
+  display: block;
+  border-radius: 16px; /* Más redondeado */
+  box-shadow: 
+    0 12px 30px rgba(0, 0, 0, 0.12),
+    0 4px 10px rgba(0, 0, 0, 0.08);
+  transition: all 0.4s ease;
+  border: 2px solid rgba(255, 255, 255, 0.8);
+}
+
+.gift-img:hover {
+  transform: scale(1.05) translateY(-5px);
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.15),
+    0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Texto descriptivo - Poppins */
+.gift-text {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 400;
+  color: #5a4a42;
+  line-height: 1.7;
+  margin-bottom: 2rem;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+  letter-spacing: 0.3px;
+}
+
+/* Botón "Ver más" - Poppins */
+.btn-ver-mas {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, #d3b8a5, #c7a896);
+  color: white;
+  border: none;
+  padding: 1.2rem 3rem;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 20px rgba(211, 184, 165, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-ver-mas::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transition: left 0.6s;
+}
+
+.btn-ver-mas:hover::before {
+  left: 100%;
+}
+
+.btn-ver-mas:hover {
+  transform: translateY(-3px);
+  background: linear-gradient(135deg, #c7a896, #bfa393);
+  box-shadow: 0 12px 25px rgba(211, 184, 165, 0.4);
+}
+
+/* Caja de detalles expandible */
+.gift-box {
+  margin-top: 2rem;
+  background: linear-gradient(135deg, #ffffff 0%, #fafafa 100%);
+  padding: 2rem;
+  border-radius: 16px;
+  box-shadow: 
+    0 10px 25px rgba(0,0,0,0.08),
+    inset 0 1px 0 rgba(255,255,255,0.8);
+  text-align: left;
+  border: 1px solid rgba(211, 184, 165, 0.15);
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+}
+
+.gift-box.visible {
+  max-height: 600px; /* Aumentado para más contenido */
+  opacity: 1;
+  padding: 2rem; /* Mantener padding cuando es visible */
+}
+
+/* Párrafos dentro de gift-box - Poppins */
+.gift-box p {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  margin: 1rem 0;
+  color: #5a4a42;
+  line-height: 1.7;
+  letter-spacing: 0.2px;
+}
+
+/* Subtítulos en gift-box - Libre Baskerville */
+.gift-box h3,
+.gift-box h4 {
+  font-family: 'Libre Baskerville', serif;
+  font-weight: 600;
+  color: #2c3e50;
+  margin: 1.5rem 0 1rem 0;
+  letter-spacing: 0.5px;
+}
+
+.gift-box h3 {
+  font-size: 1.4rem;
+}
+
+.gift-box h4 {
+  font-size: 1.2rem;
+}
+
+/* Botones de copiar - Poppins */
+.gift-box button {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 0.8rem 1.5rem;
+  background: linear-gradient(135deg, #cc5d66, #b8525b);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  margin: 0.5rem 0.5rem 1rem 0;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(204, 93, 102, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.gift-box button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.5s;
+}
+
+.gift-box button:hover::before {
+  left: 100%;
+}
+
+.gift-box button:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #b8525b, #a94a53);
+  box-shadow: 0 6px 16px rgba(204, 93, 102, 0.4);
+}
+
+/* Estado "copiado" */
+.gift-box button.copiado {
+  background: linear-gradient(135deg, #4caf50, #45a049) !important;
+  color: white;
+  box-shadow: 0 4px 15px rgba(76, 175, 80, 0.4) !important;
+  transform: scale(1.05);
+}
+
+.gift-box button.copiado::after {
+  content: '✓';
+  margin-left: 0.5rem;
+}
+
+/* Lista de datos bancarios */
+.gift-box ul {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0;
+}
+
+.gift-box li {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 400;
+  padding: 0.8rem 1.2rem;
+  margin: 0.5rem 0;
+  background: #f8f9fa;
+  border-left: 4px solid #d3b8a5;
+  border-radius: 8px;
+  color: #5a4a42;
+  transition: all 0.3s ease;
+}
+
+.gift-box li:hover {
+  background: #f1f3f4;
+  border-left-color: #c7a896;
+  transform: translateX(5px);
+}
+
+/* Énfasis en números/datos importantes */
+.gift-box .dato-importante {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  color: #2c3e50;
+  background: rgba(211, 184, 165, 0.1);
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  font-family: monospace; /* Para números de cuenta */
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 768px) {
+  .regalo-contenedor {
+    padding: 2.5rem 1.5rem;
+    margin: 2rem auto;
+    border-radius: 16px;
+  }
+  
+  .regalo-contenedor h2 {
+    font-size: 2rem;
+    letter-spacing: 1px;
+  }
+  
+  .regalo-contenedor h2::after {
+    font-size: 1.5rem;
+  }
+  
+  .gift-img {
+    max-width: 300px;
+  }
+  
+  .gift-text {
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  .btn-ver-mas {
+    padding: 1rem 2.5rem;
+    font-size: 1rem;
+    letter-spacing: 1px;
+  }
+  
+  .gift-box {
+    padding: 1.5rem;
+    border-radius: 12px;
+  }
+  
+  .gift-box.visible {
+    padding: 1.5rem;
+  }
+  
+  .gift-box h3 {
+    font-size: 1.3rem;
+  }
+  
+  .gift-box h4 {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .regalo-contenedor {
+    padding: 2rem 1rem;
+  }
+  
+  .regalo-contenedor h2 {
+    font-size: 1.8rem;
+  }
+  
+  .gift-img {
+    max-width: 280px;
+  }
+  
+  .gift-text {
+    font-size: 0.95rem;
+  }
+  
+  .btn-ver-mas {
+    padding: 0.9rem 2rem;
+    font-size: 0.95rem;
+  }
+  
+  .gift-box {
+    padding: 1.2rem;
+  }
+  
+  .gift-box.visible {
+    padding: 1.2rem;
+  }
+  
+  .gift-box button {
+    padding: 0.7rem 1.2rem;
+    font-size: 0.85rem;
+    margin: 0.3rem 0.3rem 0.8rem 0;
+  }
+  
+  .gift-box li {
+    padding: 0.6rem 1rem;
+    font-size: 0.9rem;
+  }
+}

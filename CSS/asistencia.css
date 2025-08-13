@@ -1,0 +1,366 @@
+/* ===== CONFIRMACIÓN DE ASISTENCIA - ESTILO ELEGANTE ACTUALIZADO ===== */
+.confirmacion {
+  text-align: center;
+  background: linear-gradient(135deg, #f7f5f3 0%, #faf8f6 50%, #f5f3f1 100%);
+  padding: 4rem 2rem;
+  border-radius: 20px;
+  max-width: 900px; /* Aumentado para mejor presencia */
+  margin: 3rem auto;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+  border: 1px solid rgba(205, 185, 167, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Decoración superior elegante */
+.confirmacion::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, lab(37.46% 37.93 -14.97), #df7f7f, #b88aa9);
+}
+
+/* Título principal - Libre Baskerville */
+.titulo-confirmacion {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 2.4rem; /* Aumentado para mayor impacto */
+  font-weight: 700;
+  letter-spacing: 1.5px; /* Reducido para Playfair */
+  color: #2c3e50;
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+
+.titulo-confirmacion::after {
+  content: '';
+  display: block;
+  font-size: 1.8rem;
+  color: #D4AF37;
+  margin-top: 0.8rem;
+  opacity: 0.8;
+}
+
+/* Subtítulo - Poppins */
+.subtitulo-confirmacion {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 400;
+  color: #666;
+  margin-bottom: 2.5rem;
+  line-height: 1.6;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  letter-spacing: 0.3px;
+}
+
+/* Botón principal - Poppins */
+.btn-confirmar {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, hsl(355, 100%, 71%), lab(64.73% 39.06 -54.42));
+  color: white;
+  font-weight: 600;
+  font-size: 1.05rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 50px;
+  padding: 1.2rem 3rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 20px rgba(212, 175, 55, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-confirmar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transition: left 0.6s;
+}
+
+.btn-confirmar:hover::before {
+  left: 100%;
+}
+
+.btn-confirmar:hover {
+  transform: translateY(-3px);
+  background: linear-gradient(135deg, #E6C555, #D4AF37);
+  box-shadow: 0 12px 30px rgba(212, 175, 55, 0.4);
+}
+
+/* ===== MODAL DE FORMULARIO - ESTILO MEJORADO ===== */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0,0,0,0.6);
+  backdrop-filter: blur(3px);
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal-contenido {
+  background: linear-gradient(135deg, #ffffff 0%, #fefefe 100%);
+  margin: 5% auto;
+  padding: 3rem;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 550px;
+  position: relative;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.15);
+  border: 1px solid rgba(212, 175, 55, 0.1);
+  animation: slideIn 0.4s ease-out;
+}
+
+@keyframes slideIn {
+  from { 
+    opacity: 0;
+    transform: translateY(-30px) scale(0.95);
+  }
+  to { 
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Título del modal - Libre Baskerville */
+.modal-contenido h3 {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 2rem;
+  font-weight: 600;
+  text-align: center;
+  color: #2c3e50;
+  margin-bottom: 1.5rem;
+  letter-spacing: 1px;
+}
+
+/* Formulario */
+.modal-contenido form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Labels - Poppins Medium */
+.modal-contenido label {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: #2c3e50;
+  text-align: left;
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.3px;
+}
+
+/* Campos de entrada - Poppins */
+.modal-contenido input,
+.modal-contenido select,
+.modal-contenido textarea {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  padding: 1rem 1.2rem;
+  border: 2px solid #e9ecef;
+  border-radius: 12px;
+  width: 100%;
+  box-sizing: border-box;
+  transition: all 0.3s ease;
+  background: #fafbfc;
+}
+
+.modal-contenido input:focus,
+.modal-contenido select:focus,
+.modal-contenido textarea:focus {
+  outline: none;
+  border-color: #D4AF37;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+  transform: translateY(-1px);
+}
+
+.modal-contenido textarea {
+  min-height: 120px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+/* Botón de envío - Poppins */
+.modal-contenido button[type="submit"] {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  padding: 1.2rem 2rem;
+  background: linear-gradient(135deg, #D4AF37, #E6C555);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  margin-top: 1rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 18px rgba(212, 175, 55, 0.3);
+}
+
+.modal-contenido button[type="submit"]:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #E6C555, #D4AF37);
+  box-shadow: 0 10px 25px rgba(212, 175, 55, 0.4);
+}
+
+/* Botón cerrar */
+.cerrar {
+  position: absolute;
+  top: 1.2rem;
+  right: 1.5rem;
+  font-size: 1.8rem;
+  cursor: pointer;
+  color: #999;
+  background: none;
+  border: none;
+  padding: 0.5rem;
+  line-height: 1;
+  transition: all 0.3s ease;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cerrar:hover {
+  color: #e74c3c;
+  background: rgba(231, 76, 60, 0.1);
+  transform: rotate(90deg);
+}
+
+/* ===== MENSAJES Y VALIDACIONES ===== */
+
+/* Mensajes de error - Poppins */
+.mensaje-error {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: #e74c3c;
+  margin-top: 0.5rem;
+  text-align: left;
+  display: none;
+  letter-spacing: 0.2px;
+}
+
+.campo-invalido {
+  border-color: #e74c3c !important;
+  background: #fff5f5 !important;
+  box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.1) !important;
+}
+
+/* Mensaje de éxito - Poppins */
+.mensaje-exito {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  text-align: center;
+  padding: 2rem;
+  background: linear-gradient(135deg, #e8f5e9 0%, #f1f8e9 100%);
+  color: #2e7d32;
+  border-radius: 12px;
+  margin-top: 1.5rem;
+  display: none;
+  border: 1px solid rgba(46, 125, 50, 0.2);
+  letter-spacing: 0.3px;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 768px) {
+  .confirmacion {
+    padding: 3rem 1.5rem;
+    margin: 2rem auto;
+    border-radius: 16px;
+  }
+  
+  .titulo-confirmacion {
+    font-size: 2rem;
+    letter-spacing: 1px;
+  }
+  
+  .subtitulo-confirmacion {
+    font-size: 1rem;
+    margin-bottom: 2rem;
+  }
+  
+  .btn-confirmar {
+    padding: 1rem 2.5rem;
+    font-size: 1rem;
+    letter-spacing: 1.2px;
+  }
+  
+  .modal-contenido {
+    margin: 10% auto;
+    width: 95%;
+    padding: 2rem;
+    border-radius: 16px;
+  }
+  
+  .modal-contenido h3 {
+    font-size: 1.7rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .confirmacion {
+    padding: 2.5rem 1rem;
+  }
+  
+  .titulo-confirmacion {
+    font-size: 1.8rem;
+  }
+  
+  .titulo-confirmacion::after {
+    font-size: 1.5rem;
+  }
+  
+  .subtitulo-confirmacion {
+    font-size: 0.95rem;
+  }
+  
+  .btn-confirmar {
+    padding: 1rem 2rem;
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+  }
+  
+  .modal-contenido {
+    margin: 15% auto;
+    padding: 1.5rem;
+  }
+  
+  .modal-contenido h3 {
+    font-size: 1.5rem;
+  }
+  
+  .modal-contenido input,
+  .modal-contenido select,
+  .modal-contenido textarea {
+    padding: 0.9rem 1rem;
+    font-size: 0.95rem;
+  }
+}

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invitación de Boda - Karen & Mauro </title>
+
+ <!-- Google Fonts -->
+ <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+ 
+  <!-- Estilos -->
+  <link rel="stylesheet" href="CSS/base.css" />
+  <link rel="stylesheet" href="CSS/style.css" />
+  <link rel="stylesheet" href="CSS/hero.css" />
+  <link rel="stylesheet" href="CSS/countdown.css" />
+  <link rel="stylesheet" href="CSS/asistencia.css" />
+  <link rel="stylesheet" href="CSS/gift.css" />
+  <link rel="stylesheet" href="CSS/adress.css" />
+  <link rel="stylesheet" href="CSS/message-section.css" />
+  <link rel="stylesheet" href="CSS/playlist.css" />
+
+</head>
+<body>
+
+ <!-- Hero / Portada -->
+ 
+  <section class="hero">
+  <div class="hero-content">
+    <h2>¡Nos casamos!</h2>
+    <h1>Karen<i class="fas fa-heart"></i>Mauro</h1>
+    <p class="fecha">27 de noviembre de 2026 · Mérida, México</p>
+  </div>
+</section>
+
+<hr class="linea-boda">
+
+
+  <!-- Sección bienvenida + cuenta regresiva -->
+<section class="section">
+  <h2>¡Estás invitado a nuestra boda!</h2>
+  <p>Queremos compartir este momento inolvidable contigo. 
+  Muy pronto nos daremos el sí frente al mar y sería un honor tenerte con nosotros.</p>
+
+  <div class="countdown-embedded">
+    <h3>Faltan...</h3>
+    <div id="countdown">
+      <div><span id="days">00</span><small>días</small></div>
+      <div><span id="hours">00</span><small>horas</small></div>
+      <div><span id="minutes">00</span><small>minutos</small></div>
+      <div><span id="seconds">00</span><small>segundos</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="section nuestra-boda">
+  <div class="decorative-elements"></div>
+  <h2 class="titulo-boda">Nuestra Boda</h2>
+  
+  <div class="bloques-boda"> 
+    <!-- Ceremonia -->
+    <div class="bloque">
+      <img src="assets/img/mkplaya.png" alt="Ceremonia en la playa" class="evento-image"> 
+      <h3 class="subtitulo">Ceremonia</h3>
+      <p>27 de noviembre de 2026<br>16:00 horas<br>
+      En la playa<br>Mérida, Yucatán, México</p>
+      <a class="boton-mapa" href="https://www.google.com/maps?q=Playa+Ficticia+Mérida" target="_blank">Cómo llegar</a>
+    </div>
+
+    <!-- Festejo -->
+    <div class="bloque">
+      <img src="assets/img/mkfiesta.png" alt="Festejo con copas" class="evento-image"> 
+      <h3 class="subtitulo">Festejo</h3>
+      <p>27 de noviembre de 2026<br>18:00 horas<br>
+      Club de mar<br>Mérida, Yucatán, México</p>
+      <a class="boton-mapa" href="https://www.google.com/maps?q=Club+de+Playa+Ficticio+Mérida" target="_blank">Cómo llegar</a>
+    </div>
+  </div> 
+</section>
+
+<!-- Confirmación de asistencia con Google Forms -->
+<section class="section confirmacion">
+  <h2 class="titulo-confirmacion">CONFIRMACIÓN DE ASISTENCIA</h2>
+  <p class="subtitulo-confirmacion">
+    Esperamos que seas parte de esta gran celebración. ¡Confirmanos tu asistencia!
+  </p>
+  <a href="https://docs.google.com/forms/d/e/1FAIpQLScqoYHG777unw6t5Om0NKFmnkM4IJQ-r6iKicyqP71d27b5pw/viewform?usp=header" target="_blank" class="btn-confirmar">
+    VOY A LA BODA !!!
+  </a>
+</section>
+
+
+<!-- Modal formulario -->
+<div id="formularioModal" class="modal">
+  <div class="modal-contenido">
+    <span class="cerrar" onclick="cerrarFormulario()">&times;</span>
+    <h3>Formulario de Confirmación</h3>
+    <form id="form-asistencia">
+      <label for="nombre">Nombre y Apellido *</label>
+      <input type="text" id="nombre" name="nombre" required>
+
+      <label for="asistencia">¿Asistirás? *</label>
+      <select id="asistencia" name="asistencia" required>
+        <option value="">Seleccionar</option>
+        <option value="sí">Sí</option>
+        <option value="no">No</option>
+      </select>
+
+      <label for="acompañantes">Cantidad de acompañantes</label>
+      <input type="number" id="acompañantes" name="acompañantes" min="0" max="10">
+
+      <label for="mensaje">Mensaje para los novios (opcional)</label>
+      <textarea id="mensaje" name="mensaje" rows="3"></textarea>
+
+      <button type="submit">Enviar</button>
+    </form>
+  </div>
+</div>
+
+<!-- Sección Regalo -->
+<section class="section regalo-elegante">
+  <div class="regalo-contenedor">
+    <h2 class="regalo-titulo">¡Tu presencia es nuestro mejor regalo!</h2>
+    <img src="assets/img/giftdorado.png" alt="Caja de regalo 3D" class="gift-img" />
+    <p class="regalo-texto">Si deseás realizar un regalo adicional, podés colaborar con nuestra Luna de Miel.</p>
+    <button class="btn-ver-mas" onclick="toggleGift()">Ver datos bancarios</button>
+
+    <div class="gift-box" id="giftData">
+      <p><strong>Alias:</strong> <span id="alias">mauroykaren.boda</span></p>
+      <button onclick="copyToClipboard('alias')">Copiar Alias</button>
+      <p><strong>CBU:</strong> <span id="cbu">0000003100012345678901</span></p>
+      <button onclick="copyToClipboard('cbu')">Copiar CBU</button>
+    </div>
+  </div>
+</section>
+
+
+    <!-- Sección Playlist CON FUNCIONALIDAD -->
+  
+<section class="playlist-section">
+  <h2 class="playlist-title">Playlist Fiestera</h2>
+  
+  <!-- Header con imagen del reproductor  -->
+  <div class="playlist-header">
+      <img src="assets/img/mkreproductor.png" alt="Reproductor de música" class="music-img" />
+      
+      <!-- Info de canción actual -->
+      <div class="current-song-display" id="currentSongDisplay">
+          <div class="current-song-title" id="currentSongTitle">Selecciona una canción</div>
+          <div class="current-song-artist" id="currentSongArtist">de la lista para reproducir</div>
+      </div>
+      
+      <div class="song-counter detail-text">
+          <span id="songCount">0</span> canciones agregadas
+      </div>
+  </div>
+  
+<!-- Agregar esto después de playlist-header y antes de playlist-content -->
+<audio id="coincidir-audio" preload="auto">
+  <source src="../boda-prueba/assets/audio/Macaco_Coincidir.mp3" type="audio/mpeg">
+  <source src="../boda-prueba/assets/audio/coincidir.ogg" type="audio/ogg">
+</audio>
+
+  <!-- Contenido de la sección -->
+  <div class="playlist-content">
+      <!-- Formulario para agregar canciones -->
+      <div class="add-song-form">
+          <h3 class="subtitle form-title">Agregá tu canción imperdible</h3>
+          <form id="songForm">
+              <div class="form-row">
+                  <div class="form-group">
+                      <label class="form-label detail-text">Canción *</label>
+                      <input type="text" id="songTitle" class="form-input detail-text" placeholder="Nombre de la canción" required>
+                  </div>
+                  <div class="form-group">
+                      <label class="form-label detail-text">Artista *</label>
+                      <input type="text" id="songArtist" class="form-input detail-text" placeholder="Nombre del artista" required>
+                  </div>
+              </div>
+              <div class="form-group form-textarea">
+                  <label class="form-label detail-text">Mensaje (opcional)</label>
+                  <textarea id="songMessage" class="form-input detail-text" placeholder="¿Por qué elegiste esta canción? ¿Qué recuerdos te trae?"></textarea>
+              </div>
+              <button type="submit" class="add-btn detail-text">✨ Agregar a la Playlist</button>
+          </form>
+      </div>
+      
+      <!-- Lista de canciones CLICKEABLES -->
+      <div class="songs-list">
+          <h3 class="subtitle songs-header">Canciones Sugeridas</h3>
+          <div id="songsList">
+              <div class="empty-state">
+                  <div class="empty-icon">🎶</div>
+                  <p class="detail-text">¡Sé el primero en agregar una canción!</p>
+                  <p class="detail-text" style="margin-top: 8px; opacity: 0.7;">Cada canción hará nuestra fiesta más especial</p>
+              </div>
+          </div>
+      </div>
+  </div>
+</section>
+
+
+
+<!-- Sección Código QR -->
+<section class="section qr-section">
+  <h2>Compartí tus fotos del evento 📸</h2>
+  <p>Escaneá este código el día de la boda para subir y ver imágenes del evento entre todos los invitados.</p>
+  <img
+    src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://tuevento.com/fotos-mauro-karen"
+    alt="QR para compartir fotos"
+    class="qr-image"
+  />
+  <p class="qr-note">* El acceso estará habilitado el día del evento.</p>
+</section>
+
+<!--Sección Mensajes-->
+<section class="section message-section">
+  <h2>Dejanos tu mensaje</h2>
+  <img src="assets/img/mkmensaje.png" alt="Icono mensaje" class="mensaje-icon" />
+  <p>Nos encantaría leer tus palabras de cariño antes del gran día.</p>
+
+  <form id="messageForm">
+    <input type="text" id="nombre" placeholder="Tu nombre" required />
+    <textarea id="mensaje" placeholder="Escribí tu mensaje..." required></textarea>
+    <button type="submit">Enviar</button>
+  </form>
+
+  <div id="mensajeConfirmacion" class="hidden">¡Gracias por tu mensaje! 💖</div>
+  <div id="mensajesRecibidos" class="mensajes-recibidos"></div>
+</section>
+
+</body>
+</html>
+<script src="script.js"></script>

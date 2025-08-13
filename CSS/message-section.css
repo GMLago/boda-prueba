@@ -1,0 +1,374 @@
+/* ===== SECCIÓN DE MENSAJES - ESTILO ELEGANTE ACTUALIZADO ===== */
+
+
+
+/* ===== SECCIONES COMUNES ===== */
+.section {
+  padding: 3.5rem 2.5rem;
+  text-align: center;
+  background: linear-gradient(135deg, #ffffff 0%, #fefefe 50%, #fdfdfd 100%);
+  margin: 3rem auto;
+  max-width: 750px; /* Aumentado para mejor presencia */
+  border-radius: 20px;
+  box-shadow: 
+    0 15px 40px rgba(0,0,0,0.08),
+    0 5px 15px rgba(0,0,0,0.05);
+  border: 1px solid rgba(211, 184, 165, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Título principal - Libre Baskerville */
+.message-section h2 {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 2.4rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  color: #2c3e50;
+  letter-spacing: 1.5px;
+  position: relative;
+}
+
+/* Subtítulo/descripción - Poppins */
+.message-section p {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 400;
+  margin-bottom: 2rem;
+  color: #5a4a42;
+  line-height: 1.7;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  letter-spacing: 0.3px;
+}
+
+/* Imagen de mensaje */
+.mensaje-icon {
+  width: 100%;
+  max-width: 350px; /* Ligeramente aumentado */
+  margin: 1.5rem auto;
+  display: block;
+  border-radius: 16px; /* Más redondeado */
+  box-shadow: 
+    0 12px 30px rgba(0, 0, 0, 0.12),
+    0 4px 10px rgba(0, 0, 0, 0.08);
+  transition: all 0.4s ease;
+  border: 2px solid rgba(255, 255, 255, 0.8);
+}
+
+.mensaje-icon:hover {
+  transform: scale(1.05) translateY(-5px);
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.15),
+    0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* ===== FORMULARIO DE MENSAJES ===== */
+#messageForm {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem; /* Aumentado para mejor espaciado */
+  align-items: center;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Campos del formulario - Poppins */
+#messageForm input,
+#messageForm textarea {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  width: 100%;
+  max-width: 500px;
+  padding: 1rem 1.2rem; /* Aumentado para mejor UX */
+  border: 2px solid #e9ecef;
+  border-radius: 12px;
+  background: #fafbfc;
+  color: #2c3e50;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+#messageForm input:focus,
+#messageForm textarea:focus {
+  outline: none;
+  border-color: #D4AF37;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+  transform: translateY(-1px);
+}
+
+#messageForm textarea {
+  min-height: 120px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+/* Placeholder styling */
+#messageForm input::placeholder,
+#messageForm textarea::placeholder {
+  color: #adb5bd;
+  font-style: italic;
+}
+
+/* Botón de envío - Poppins */
+#messageForm button {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, #cc5d66, #b8525b);
+  color: white;
+  border: none;
+  padding: 1.2rem 3rem; /* Aumentado para mejor presencia */
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 20px rgba(204, 93, 102, 0.3);
+  position: relative;
+  overflow: hidden;
+  margin-top: 1rem;
+}
+
+#messageForm button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transition: left 0.6s;
+}
+
+#messageForm button:hover::before {
+  left: 100%;
+}
+
+#messageForm button:hover {
+  transform: translateY(-3px);
+  background: linear-gradient(135deg, #b8525b, #a94a53);
+  box-shadow: 0 12px 25px rgba(204, 93, 102, 0.4);
+}
+
+#messageForm button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ===== MENSAJE DE CONFIRMACIÓN ===== */
+#mensajeConfirmacion {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin-top: 1.5rem;
+  color: #4caf50;
+  background: linear-gradient(135deg, #e8f5e9 0%, #f1f8e9 100%);
+  padding: 1rem 2rem;
+  border-radius: 12px;
+  border: 1px solid rgba(76, 175, 80, 0.2);
+  letter-spacing: 0.3px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.3s ease;
+}
+
+#mensajeConfirmacion.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== MENSAJES RECIBIDOS ===== */
+.mensajes-recibidos {
+  margin-top: 2.5rem;
+  text-align: left;
+  max-width: 650px; /* Aumentado */
+  margin-left: auto;
+  margin-right: auto;
+  background: linear-gradient(135deg, #fffaf4 0%, #fdf8f0 100%);
+  padding: 2rem; /* Aumentado */
+  border-radius: 16px; /* Más redondeado */
+  box-shadow: 
+    0 10px 25px rgba(0,0,0,0.05),
+    inset 0 1px 0 rgba(255,255,255,0.8);
+  border: 1px solid rgba(211, 184, 165, 0.15);
+}
+
+/* Título de mensajes recibidos - Libre Baskerville */
+.mensajes-recibidos h3 {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  letter-spacing: 1px;
+}
+
+/* Items individuales de mensajes - Poppins */
+.mensaje-item {
+  font-family: 'Poppins', sans-serif;
+  margin-bottom: 1.5rem; /* Aumentado */
+  padding: 1rem 0; /* Aumentado */
+  border-bottom: 1px dashed rgba(211, 184, 165, 0.4);
+  color: #5a4a42;
+  transition: all 0.3s ease;
+}
+
+.mensaje-item:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+.mensaje-item:hover {
+  padding-left: 1rem;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 8px;
+}
+
+/* Nombre del remitente */
+.mensaje-item .nombre {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.5px;
+}
+
+/* Contenido del mensaje */
+.mensaje-item .contenido {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 400;
+  line-height: 1.6;
+  color: #6c5c4c;
+  font-style: italic;
+  letter-spacing: 0.2px;
+}
+
+/* Fecha del mensaje */
+.mensaje-item .fecha {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 300;
+  color: #999;
+  margin-top: 0.5rem;
+  text-align: right;
+  letter-spacing: 0.5px;
+}
+
+/* ===== ESTADOS Y ANIMACIONES ===== */
+.loading {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.loading button::after {
+  content: '...';
+  animation: dots 1.5s infinite;
+}
+
+@keyframes dots {
+  0% { content: ''; }
+  33% { content: '.'; }
+  66% { content: '..'; }
+  100% { content: '...'; }
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 768px) {
+  .section {
+    padding: 2.5rem 1.5rem;
+    margin: 2rem auto;
+    border-radius: 16px;
+  }
+  
+  .message-section h2 {
+    font-size: 2rem;
+    letter-spacing: 1px;
+  }
+  
+  .message-section p {
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  .mensaje-icon {
+    max-width: 300px;
+  }
+  
+  #messageForm {
+    gap: 1.2rem;
+  }
+  
+  #messageForm input,
+  #messageForm textarea {
+    max-width: 100%;
+    padding: 0.9rem 1rem;
+    font-size: 0.95rem;
+  }
+  
+  #messageForm button {
+    padding: 1rem 2.5rem;
+    font-size: 1rem;
+    letter-spacing: 1px;
+  }
+  
+  .mensajes-recibidos {
+    padding: 1.5rem;
+    border-radius: 12px;
+  }
+  
+  .mensajes-recibidos h3 {
+    font-size: 1.4rem;
+  }
+  
+  .mensaje-item {
+    padding: 0.8rem 0;
+    margin-bottom: 1.2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .section {
+    padding: 2rem 1rem;
+  }
+  
+  .message-section h2 {
+    font-size: 1.8rem;
+  }
+  
+  .message-section p {
+    font-size: 0.95rem;
+  }
+  
+  .mensaje-icon {
+    max-width: 280px;
+  }
+  
+  #messageForm button {
+    padding: 0.9rem 2rem;
+    font-size: 0.95rem;
+  }
+  
+  .mensajes-recibidos {
+    padding: 1.2rem;
+  }
+  
+  .mensaje-item .nombre {
+    font-size: 1rem;
+  }
+  
+  .mensaje-item .contenido {
+    font-size: 0.9rem;
+  }
+  
+  .mensaje-item .fecha {
+    font-size: 0.75rem;
+  }
+}

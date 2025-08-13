@@ -1,0 +1,382 @@
+/* 🎨 Variables de colores */
+:root {
+  --primary-gold: #D4AF37;
+  --warm-gold: #E6C555;
+  --coral: #FF7F7F;
+  --deep-coral: #E85A4F;
+  --sage-green: #7FB069;
+  --deep-green: #6B9B57;
+  --cream: #FFF8E7;
+  --soft-white: #FEFEFE;
+  --warm-gray: #5A5A5A;
+  --light-gray: #F5F5F5;
+}
+
+/* 💒 Sección principal: Nuestra Boda */
+.nuestra-boda {
+  padding: 4rem 2rem 5rem 2rem;
+  background: linear-gradient(135deg, var(--cream) 0%, #FFF9F0 50%, var(--soft-white) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.nuestra-boda::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(0deg, lab(37.46% 37.93 -14.97), #df7f7f, #b88aa9);
+}
+
+/* Título de sección - Libre Baskerville */
+.titulo-boda {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 3.2rem;
+  font-weight: 700; /* Más peso para mayor presencia */
+  text-align: center;
+  margin-bottom: 2.5rem;
+  color: var(--warm-gray);
+  position: relative;
+  letter-spacing: 1.5px; /* Reducido para Playfair */
+}
+
+.titulo-boda::after {
+  content: '♡';
+  display: block;
+  font-size: 1.4rem;
+  color: var(--coral);
+  margin-top: 0.8rem;
+  opacity: 0.8;
+}
+
+/* 🧱 Contenedor de bloques*/
+.bloques-boda {
+  display: flex;
+  justify-content: center;
+  align-items: stretch; /* para que tengan la misma altura */
+  gap: 2.5rem;
+  flex-wrap: wrap;
+  max-width: 1000px; /* Aumentado para mejor distribución */
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* 📦 Bloques individuales*/
+.bloque {
+  flex: 1; /* Flexibilidad para ocupar espacio equitativo */
+  width: 100%;
+  max-width: 450px; /*  para mejor balance */
+  min-width: 350px; /* Mínimo para mantener legibilidad */
+  background: var(--soft-white);
+  border-radius: 20px; /* Más redondeado */
+  overflow: hidden;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.1); /* Sombra */
+  transition: all 0.4s ease;
+  position: relative;
+  border: 1px solid rgba(245, 178, 226, 0.15);
+  padding: 0;
+  text-align: center;
+  display: flex;
+  flex-direction: column; /* Para distribución vertical uniforme */
+}
+
+.bloque:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+}
+
+/* 🖼 Imagen del evento -  */
+.evento-image {
+  width: 100%;
+  height: 220px; /* Altura fija para uniformidad */
+  object-fit: cover;
+  transition: transform 0.4s ease;
+  border-radius: 20px 20px 0 0;
+  flex-shrink: 0; /* No se reduce */
+}
+
+.bloque:hover .evento-image {
+  transform: scale(1.05);
+}
+
+/* 📝 Contenido interno del bloque - MEJORADO */
+.bloque-content {
+  padding: 2.5rem 2rem;
+  flex-grow: 1; /* Ocupa espacio disponible */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* Distribuye contenido uniformemente */
+}
+
+/* Ajuste para bloques sin clase bloque-content */
+.bloque > h3,
+.bloque > p,
+.bloque > a {
+  margin-left: 2rem;
+  margin-right: 2rem;
+}
+
+.bloque > h3:first-of-type {
+  margin-top: 2.5rem;
+}
+
+.bloque > a:last-of-type {
+  margin-bottom: 2.5rem;
+}
+
+/* Títulos - Libre Baskerville */
+.subtitulo {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 2.1rem; /* Aumentado ligeramente */
+  font-weight: 600;
+  color: var(--warm-gray);
+  margin-bottom: 1.5rem;
+  position: relative;
+  line-height: 1.2;
+}
+
+/* 🎨 Colores específicos por tipo de evento */
+.bloque:first-child .subtitulo {
+  color: var(--sage-green);
+}
+
+.bloque:last-child .subtitulo {
+  color: var(--primary-gold);
+}
+
+/* 📄 Detalles del evento - Poppins */
+.bloque p {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.05rem; /* Ligeramente aumentado */
+  font-weight: 400;
+  color: var(--warm-gray);
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+  flex-grow: 1; /* Permite que el texto ocupe espacio disponible */
+}
+
+.evento-direccion {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  color: var(--deep-coral);
+  letter-spacing: 0.3px;
+}
+
+/* 🗺 Botón de mapa - Poppins */
+.boton-mapa {
+  font-family: 'Poppins', sans-serif;
+  display: inline-block;
+  background: linear-gradient(135deg, var(--primary-gold), var(--warm-gold));
+  color: white;
+  text-decoration: none;
+  padding: 1rem 2.5rem; /* Aumentado para mejor presencia */
+  border-radius: 50px; /* Más redondeado */
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 20px rgba(212, 175, 55, 0.3);
+  position: relative;
+  overflow: hidden;
+  margin-top: auto; /* Se posiciona al final del contenedor */
+}
+
+.boton-mapa::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transition: left 0.6s;
+}
+
+.boton-mapa:hover::before {
+  left: 100%;
+}
+
+.boton-mapa:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px rgba(212, 175, 55, 0.4);
+}
+
+/* 🌿 Botón especial para ceremonia */
+.bloque:first-child .boton-mapa {
+  background: linear-gradient(135deg, var(--sage-green), var(--deep-green));
+  box-shadow: 0 8px 20px rgba(127, 176, 105, 0.3);
+}
+
+.bloque:first-child .boton-mapa:hover {
+  box-shadow: 0 12px 25px rgba(127, 176, 105, 0.4);
+}
+
+/* ✨ Decoración superior de cada bloque */
+.bloque::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px; /* Ligeramente más grueso */
+  background: linear-gradient(90deg, var(--primary-gold), var(--coral), var(--sage-green));
+  z-index: 2;
+}
+
+/* 🎈 Elementos decorativos flotantes */
+.decorative-elements {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.decorative-elements::before,
+.decorative-elements::after {
+  content: '';
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  opacity: 0.02;
+}
+
+.decorative-elements::before {
+  background: var(--coral);
+  top: 15%;
+  right: -75px;
+  animation: float 20s ease-in-out infinite;
+}
+
+.decorative-elements::after {
+  background: var(--sage-green);
+  bottom: 25%;
+  left: -75px;
+  animation: float 25s ease-in-out infinite reverse;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-15px) rotate(180deg); }
+}
+
+/* 📱 Responsive - MEJORADO PARA MANTENER PARALELO */
+@media (min-width: 851px) {
+  /* Forzar diseño paralelo en desktop */
+  .bloques-boda {
+    flex-wrap: nowrap; /* No permite que se envuelvan */
+  }
+  
+  .bloque {
+    flex: 1;
+    max-width: none; /* Permite que crezcan equitativamente */
+    min-width: 200px;
+  }
+}
+
+@media (max-width: 850px) {
+  .bloques-boda {
+    max-width: 600px;
+    gap: 2rem;
+    flex-wrap: wrap; /* Permite envolver en tablets */
+  }
+  
+  .bloque {
+    min-width: 320px;
+    max-width: 400px;
+  }
+}
+
+@media (max-width: 768px) {
+  .nuestra-boda {
+    padding: 3rem 1rem 4rem 1rem;
+  }
+
+  .titulo-boda {
+    font-size: 2.8rem;
+    margin-bottom: 2rem;
+    letter-spacing: 1px;
+  }
+
+  .bloques-boda {
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    max-width: 450px; /* Aumentado para mejor experiencia móvil */
+  }
+
+  .bloque {
+    min-width: unset;
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .evento-image {
+    height: 200px; /* Aumentado para móviles */
+  }
+
+  .subtitulo {
+    font-size: 1.9rem;
+  }
+
+  .bloque > h3,
+  .bloque > p,
+  .bloque > a {
+    margin-left: 1.8rem;
+    margin-right: 1.8rem;
+  }
+  
+  .bloque-content {
+    padding: 2rem 1.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .titulo-boda {
+    font-size: 2.4rem;
+  }
+
+  .bloque > h3,
+  .bloque > p,
+  .bloque > a {
+    margin-left: 1.5rem;
+    margin-right: 1.5rem;
+  }
+
+  .bloque-content {
+    padding: 1.8rem 1.5rem;
+  }
+
+  .subtitulo {
+    font-size: 1.6rem;
+  }
+
+  .boton-mapa {
+    padding: 0.9rem 2rem;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+  }
+
+  .evento-image {
+    height: 180px;
+  }
+}
+
+/* 📱 Móviles extra pequeños */
+@media (max-width: 360px) {
+  .titulo-boda {
+    font-size: 2.1rem;
+  }
+  
+  .subtitulo {
+    font-size: 1.4rem;
+  }
+  
+  .bloque p {
+    font-size: 0.95rem;
+  }
+}

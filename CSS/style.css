@@ -1,0 +1,115 @@
+/* ===== ESTILOS GLOBALES ===== */
+.main-title { font-family: 'Libre Baskerville', serif; font-weight: 700; }
+.subtitle { font-family: 'Libre Baskerville', serif; font-weight: 400; }
+.detail-text { font-family: 'Poppins', sans-serif; font-weight: 300; }
+
+/* Fondo de la página */  
+
+
+body {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 200;
+  background-image: url('../assets/img/mkarena.png');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  color: #6C6C6C;
+  margin: 0;
+  padding: 20px;
+  min-height: 100vh;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(255,255,255,0.3); /* Blanco translúcido */
+  z-index: -1;
+}
+
+/* ===== SECCIONES SEMI-TRANSPARENTES ===== */
+.section {
+  padding: 2rem;
+  text-align: center;
+  background-color: rgba(255, 255, 255, 0.9); /* Semi-transparente */
+  margin: 2rem auto;
+  max-width: 1000px;
+  width: 90%;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  backdrop-filter: blur(10px); /* Efecto glassmorphism */
+}
+
+/* ===== INFORMACIÓN DE LA BODA ===== */
+.nuestra-boda {
+  text-align: center;
+  padding: 3rem 1rem;
+}
+
+.titulo-boda {
+  font-size: 2rem;
+  font-family: 'Libre Baskerville', serif;
+  letter-spacing: 0.2rem;
+  margin-bottom: 2rem;
+  color: #333;
+}
+
+.bloques-boda {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+  max-width: 900px;
+  margin: auto;
+}
+
+.bloque {
+  background-color: rgba(255, 255, 255, 0.95); /* Más opaco para legibilidad */
+  border-radius: 12px;
+  padding: 2rem;
+  width: 300px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(5px);
+}
+
+.subtitulo {
+  color: #d48c60;
+  font-size: 1.5rem;
+  font-weight: normal;
+  margin-bottom: 1rem;
+}
+
+.bloque p {
+  margin-bottom: 1.5rem;
+  color: #333;
+  line-height: 1.6;
+}
+
+.boton-mapa {
+  background-color: #d48c60;
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+  display: inline-block;
+}
+
+.boton-mapa:hover {
+  background-color: #bf7750;
+}
+
+.names-title {
+  font-family: 'Great Vibes', cursive;
+}
+
+@media (max-width: 768px) {
+  .bloques-boda {
+    flex-direction: column;
+    align-items: center;
+  }
+}

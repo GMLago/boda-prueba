@@ -1,0 +1,221 @@
+/* ===== CUENTA REGRESIVA - ESTILO ELEGANTE CON TIPOGRAFÍAS ACTUALIZADAS ===== */
+
+.countdown-embedded {
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+}
+
+
+/* Decoración superior elegante */
+.section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(0deg, lab(37.46% 37.93 -14.97), #df7f7f, #b88aa9);
+}
+#countdown {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem; /* Aumentado para mejor espaciado */
+  font-size: 1.2rem;
+  flex-wrap: wrap;
+  font-family: 'Poppins', sans-serif; /* Fuente base para detalles */
+}
+
+/* Contenedores individuales de cada número */
+#countdown div {
+  background: linear-gradient(145deg, #ffffff 0%, #f8f9fa 100%); /* Degradado sutil */
+  border-radius: 15px; /* Más redondeado y elegante */
+  padding: 1.2rem 1.5rem; /* Mayor padding */
+  box-shadow: 
+      0 8px 25px rgba(0, 0, 0, 0.08),
+      0 3px 10px rgba(0, 0, 0, 0.06),
+      inset 0 1px 0 rgba(255, 255, 255, 0.8); /* Sombra interna para profundidad */
+  min-width: 90px;
+  text-align: center;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(76, 162, 158, 0.1); /* Borde sutil */
+}
+
+/* Efecto hover en cada contenedor */
+#countdown div:hover {
+  transform: translateY(-3px);
+  box-shadow: 
+      0 12px 35px rgba(0, 0, 0, 0.12),
+      0 5px 15px rgba(0, 0, 0, 0.08);
+  border-color: rgba(76, 162, 158, 0.2);
+}
+
+/* Números principales - Libre Baskerville */
+#countdown span {
+  font-family: 'Libre Baskerville', serif;
+  font-weight: 700; /* Bold para mayor impacto */
+  font-size: 2.2rem; /* Aumentado para mejor presencia */
+  display: block;
+  color: #4ca29e;
+  line-height: 1;
+  margin-bottom: 0.3rem;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1); /* Sombra sutil */
+}
+
+/* Labels (Días, Horas, etc.) - Poppins Light */
+#countdown small {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 500; /* Medio para mejor legibilidad */
+  color: #555;
+  text-transform: uppercase;
+  letter-spacing: 1px; /* Espaciado para elegancia */
+  opacity: 0.8;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+/* Tablets */
+@media (max-width: 1024px) {
+  #countdown {
+      gap: 1.2rem;
+  }
+  
+  #countdown div {
+      padding: 1rem 1.3rem;
+      min-width: 85px;
+  }
+  
+  #countdown span {
+      font-size: 2rem;
+  }
+  
+  #countdown small {
+      font-size: 0.7rem;
+  }
+}
+
+/* Móviles grandes */
+@media (max-width: 768px) {
+  .countdown-embedded {
+      margin-top: 1.5rem;
+      margin-bottom: 1.5rem;
+  }
+  
+  #countdown {
+      gap: 1rem;
+      font-size: 1.1rem;
+  }
+  
+  #countdown div {
+      padding: 0.9rem 1.1rem;
+      min-width: 75px;
+      border-radius: 12px;
+  }
+  
+  #countdown span {
+      font-size: 1.8rem;
+  }
+  
+  #countdown small {
+      font-size: 0.65rem;
+      letter-spacing: 0.8px;
+  }
+}
+
+/* Móviles pequeños */
+@media (max-width: 480px) {
+  #countdown {
+      gap: 0.8rem;
+  }
+  
+  #countdown div {
+      padding: 0.8rem 1rem;
+      min-width: 70px;
+      border-radius: 10px;
+  }
+  
+  #countdown span {
+      font-size: 1.6rem;
+  }
+  
+  #countdown small {
+      font-size: 0.6rem;
+      letter-spacing: 0.5px;
+  }
+}
+
+/* Móviles extra pequeños */
+@media (max-width: 360px) {
+  #countdown {
+      gap: 0.6rem;
+      flex-direction: row; /* Mantiene horizontal pero más compacto */
+  }
+  
+  #countdown div {
+      padding: 0.7rem 0.8rem;
+      min-width: 60px;
+  }
+  
+  #countdown span {
+      font-size: 1.4rem;
+  }
+  
+  #countdown small {
+      font-size: 0.55rem;
+      letter-spacing: 0.3px;
+  }
+}
+
+/* ===== MEJORAS ADICIONALES ===== */
+
+/* Animación sutil para los números cuando cambian */
+#countdown span {
+  animation: fadeInScale 0.5s ease-out;
+}
+
+@keyframes fadeInScale {
+  0% {
+      opacity: 0.8;
+      transform: scale(0.95);
+  }
+  100% {
+      opacity: 1;
+      transform: scale(1);
+  }
+}
+
+/* Efecto especial cuando falta poco tiempo */
+.countdown-urgent #countdown span {
+  color: #e74c3c; /* Rojo elegante cuando sea urgente */
+  animation: pulseUrgent 1s ease-in-out infinite alternate;
+}
+
+@keyframes pulseUrgent {
+  0% {
+      opacity: 0.8;
+      transform: scale(1);
+  }
+  100% {
+      opacity: 1;
+      transform: scale(1.05);
+  }
+}
+
+/* Modo oscuro */
+@media (prefers-color-scheme: dark) {
+  #countdown div {
+      background: linear-gradient(145deg, #2c3e50 0%, #34495e 100%);
+      border-color: rgba(76, 162, 158, 0.3);
+      color: #ecf0f1;
+  }
+  
+  #countdown span {
+      color: #4ca29e;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  }
+  
+  #countdown small {
+      color: #bdc3c7;
+  }
+}
+  
